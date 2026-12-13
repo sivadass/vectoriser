@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AppShell, Container, Drawer } from "cleanplate";
+import { Drawer } from "cleanplate";
 import { HeaderBar } from "./components/layout/HeaderBar";
 import { FooterBar } from "./components/layout/FooterBar";
 import { SidebarPanel } from "./components/layout/SidebarPanel";
@@ -34,26 +34,25 @@ function Workspace() {
   useKey("?", () => setShortcuts(true));
 
   return (
-    <AppShell
-      header={<HeaderBar onShortcuts={() => setShortcuts(true)} showSidebarToggle={mobile} onToggleSidebar={() => dispatch(viewActions.sidebarOpenSet(true))} />}
-      footer={<FooterBar onLicenses={() => setLicenses(true)} />}
-    >
-      <div className={styles.root}>
+    <div className={styles.shell}>
+      <HeaderBar onShortcuts={() => setShortcuts(true)} showSidebarToggle={mobile} onToggleSidebar={() => dispatch(viewActions.sidebarOpenSet(true))} />
+      <div className={styles.body}>
         {!mobile && <aside className={styles.sidebar} aria-label="Tracing settings"><SidebarPanel /></aside>}
         <main className={styles.content} id="main">
           {hasImage ? (
             <>
               <PreviewPane />
-              <Container padding="0" display="flex" justify="space-between" align="center" gap="4">
+              <div className={styles.actionBar}>
                 <StatsBar />
                 <ExportMenu />
-              </Container>
+              </div>
             </>
           ) : (
             <DropZone />
           )}
         </main>
       </div>
+      <FooterBar onLicenses={() => setLicenses(true)} />
       {mobile && (
         <Drawer isOpen={sidebarOpen} onClose={() => dispatch(viewActions.sidebarOpenSet(false))} title="Settings" placement="left" size="large" dataTestId="settings-drawer">
           <SidebarPanel />
@@ -62,7 +61,7 @@ function Workspace() {
       <ShortcutsModal isOpen={shortcuts} onClose={() => setShortcuts(false)} />
       <LicensesModal isOpen={licenses} onClose={() => setLicenses(false)} />
       <ToastHost />
-    </AppShell>
+    </div>
   );
 }
 

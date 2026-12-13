@@ -1,4 +1,4 @@
-import { Alert, Container, FormControls, Typography } from "cleanplate";
+import { Alert, FormControls } from "cleanplate";
 import { useApp } from "../AppContext";
 import { SampleImages } from "../input/SampleImages";
 import { PresetSelect } from "../settings/PresetSelect";
@@ -7,15 +7,16 @@ import { ModeOptions } from "../settings/ModeOptions";
 import { TraceOptions } from "../settings/TraceOptions";
 import { AdvancedSettings } from "../settings/AdvancedSettings";
 import { LayerList } from "../layers/LayerList";
+import { Section } from "../ui/Section";
 import { useAppSelector } from "../../state/hooks";
 
 export function SidebarPanel() {
   const { requestOpen, inputError, dismissError } = useApp();
   const hasImage = useAppSelector((s) => s.image.imageId !== null);
   return (
-    <Container padding="0" gap="3" data-testid="sidebar">
-      {hasImage && inputError ? <Alert variant="error" message={inputError} canDismiss onDismiss={dismissError} margin="b-3" /> : null}
-      <Container padding="0" margin={["0", "b-3"]}>
+    <div data-testid="sidebar" data-panel="settings">
+      <Section title="Source">
+        {hasImage && inputError ? <Alert variant="error" message={inputError} canDismiss onDismiss={dismissError} /> : null}
         <FormControls.File
           name="open-image"
           label="Open image"
@@ -25,18 +26,17 @@ export function SidebarPanel() {
           onChange={(files) => { if (files[0]) requestOpen(files[0]); }}
         />
         {hasImage ? (
-          <>
-            <Typography variant="small" margin={["2", "b-1"]}>Samples</Typography>
+          <div>
+            <div className="field-label">Samples</div>
             <SampleImages />
-          </>
+          </div>
         ) : null}
-      </Container>
-      <PresetSelect />
-      <ModeSelector />
-      <ModeOptions />
-      <TraceOptions />
+      </Section>
+      <Section title="Quick start"><PresetSelect /></Section>
+      <Section title="Scan"><ModeSelector /></Section>
+      <Section title="Adjust"><ModeOptions /><TraceOptions /></Section>
       <LayerList />
-      <AdvancedSettings />
-    </Container>
+      <Section title="More"><AdvancedSettings /></Section>
+    </div>
   );
 }

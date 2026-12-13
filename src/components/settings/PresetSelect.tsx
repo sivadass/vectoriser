@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Container, FormControls } from "cleanplate";
+import { Button, FormControls } from "cleanplate";
 import { ConfirmDialog } from "cleanplate";
 import { PRESETS } from "../../state/presets";
 import { useAppDispatch } from "../../state/hooks";
@@ -9,7 +9,7 @@ export function PresetSelect() {
   const dispatch = useAppDispatch();
   const [confirm, setConfirm] = useState(false);
   return (
-    <Container padding="0" margin={["0", "b-3"]} gap="2">
+    <div className="stack tight">
       <FormControls.Select
         label="Preset"
         placeholder="Choose a preset…"
@@ -32,6 +32,6 @@ export function PresetSelect() {
         onPrimaryButtonClick={() => dispatch(documentActions.settingsReset())}
         onClose={() => setConfirm(false)}
       />
-    </Container>
+    </div>
   );
 }

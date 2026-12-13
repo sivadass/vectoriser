@@ -1,4 +1,4 @@
-import { Container, FormControls } from "cleanplate";
+import { FormControls } from "cleanplate";
 import { useSettings } from "./useSettings";
 import { RangeField } from "../ui/RangeField";
 import { isMultiple } from "../../state/presets";
@@ -7,7 +7,7 @@ import { isMultiple } from "../../state/presets";
 export function ModeOptions() {
   const { settings: s, commit, preview } = useSettings();
   return (
-    <Container padding="0" margin={["0", "b-3"]}>
+    <div className="stack">
       {s.mode === "brightness-cutoff" && (
         <>
           <RangeField label="Brightness threshold" min={0} max={255} step={1} value={s.threshold} dataTestId="threshold"
@@ -50,6 +50,6 @@ export function ModeOptions() {
           }}
         />
       )}
-    </Container>
+    </div>
   );
 }

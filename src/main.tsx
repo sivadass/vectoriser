@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import "cleanplate/dist/index.css";
 import "material-symbols/outlined.css";
+import "./styles/theme.css";
 import App from "./App";
 import { bootstrap } from "./bootstrap";
 

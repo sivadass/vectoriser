@@ -1,4 +1,4 @@
-import { Alert, Badge, Container, FeedbackState, Spinner, Typography } from "cleanplate";
+import { Alert, Badge, FeedbackState, Spinner } from "cleanplate";
 import { useAppDispatch, useAppSelector } from "../../state/hooks";
 import { traceActions } from "../../state/slices/traceSlice";
 import { Viewport } from "./Viewport";
@@ -46,21 +46,21 @@ export function PreviewPane() {
 
   return (
     <div className={styles.workspace}>
-      <Container display="flex" align="center" gap="3" padding="0" className={styles.toolbar}>
+      <div className={styles.toolbar}>
         <ZoomControls />
         {scaledTo ? <Badge label={`Scaled to ${scaledTo} px for tracing`} variant="info" /> : null}
         {compat ? <Badge label="Compatibility mode" variant="warning" /> : null}
-      </Container>
+      </div>
       {viewMode === "side-by-side" ? (
         <div className={styles.panes}>
           <div className={styles.pane}>
-            <Typography variant="small" isBold margin={["0", "b-1"]}>Original</Typography>
+            <div className={styles.paneTitle}>Original</div>
             <div className={styles.frame}>
               <Viewport label="Original" testId="viewport-original">{original}</Viewport>
             </div>
           </div>
           <div className={styles.pane}>
-            <Typography variant="small" isBold margin={["0", "b-1"]}>Traced SVG</Typography>
+            <div className={styles.paneTitle}>Traced SVG</div>
             <div className={styles.frame}>
               <Viewport label="Traced SVG" testId="viewport-traced">{traced}</Viewport>
               <TracedOverlay />
@@ -70,7 +70,7 @@ export function PreviewPane() {
       ) : (
         <div className={`${styles.panes} ${styles.panesCompare}`}>
           <div className={styles.pane}>
-            <Typography variant="small" isBold margin={["0", "b-1"]}>Original (left) · Traced SVG (right)</Typography>
+            <div className={styles.paneTitle}>Original (left) · Traced SVG (right)</div>
             <div className={styles.frame}>
               <Viewport label="Comparison" testId="viewport-compare" clipped={traced} clipLeft={comparePos}>{original}</Viewport>
               <CompareSlider />

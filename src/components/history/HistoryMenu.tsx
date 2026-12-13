@@ -1,5 +1,6 @@
 import { useStore } from "react-redux";
-import { Button, Dropdown, MenuList } from "cleanplate";
+import { Dropdown, MenuList } from "cleanplate";
+import styles from "../layout/layout.module.css";
 import { useAppDispatch, useAppSelector } from "../../state/hooks";
 import { selectHistoryEntries } from "../../state/selectors";
 import { historyActions } from "../../state/history";
@@ -38,7 +39,7 @@ export function HistoryMenu() {
   return (
     <Dropdown
       placement="bottom-start"
-      trigger={<Button variant="ghost" size="small" prefixIcon="history" aria-label="History" data-testid="history-button">History</Button>}
+      trigger={<button type="button" className={styles.iconBtn} aria-label="History" title="History" data-testid="history-button"><span className="material-symbols-outlined" aria-hidden="true">history</span></button>}
       content={<HistoryList />}
     />
   );

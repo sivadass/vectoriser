@@ -1,20 +1,20 @@
-.workspace { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; min-height: 0; flex: 1 1 auto; }
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-.panes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); flex: 1 1 auto; min-height: 22rem; }
+.workspace { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; flex: 1 1 auto; padding: 14px 16px 16px; background-color: var(--app-bg); background-image: radial-gradient(circle, #cfd3da 1px, transparent 1.2px); background-size: 20px 20px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1 1 auto; min-height: 0; }
 .panesCompare { grid-template-columns: 1fr; }
+.pane { position: relative; display: flex; flex-direction: column; min-height: 16rem; min-width: 0; gap: 8px; }
 @media (max-width: 767px) { .panes { grid-template-columns: 1fr; } .pane { min-height: 16rem; } }
-.pane { position: relative; display: flex; flex-direction: column; min-height: 20rem; min-width: 0; }
-.paneTitle { margin-bottom: var(--space-1); }
+.paneTitle { align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); padding: 0 2px; }
 .frame { position: relative; flex: 1 1 auto; min-height: 18rem; }
 .viewport {
   position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab;
-  border: 1px solid var(--gray-300); border-radius: var(--radius-large); }
+  border: 1px solid var(--hairline); border-radius: var(--radius-large); box-shadow: var(--shadow-1); }
 .viewport:active { cursor: grabbing; }
 .viewport:focus-visible { outline: 2px solid var(--primary-brand); outline-offset: 2px; }
 .bgChecker {
   background-color: var(--white);
-  background-image: linear-gradient(45deg, var(--gray-200) 25%, transparent 25%, transparent 75%, var(--gray-200) 75%),
-    linear-gradient(45deg, var(--gray-200) 25%, transparent 25%, transparent 75%, var(--gray-200) 75%);
+  background-image: linear-gradient(45deg, #eceef2 25%, transparent 25%, transparent 75%, #eceef2 75%),
+    linear-gradient(45deg, #eceef2 25%, transparent 25%, transparent 75%, #eceef2 75%);
   background-size: 20px 20px; background-position: 0 0, 10px 10px;
 }
 .bgWhite { background: var(--white); }
@@ -39,10 +39,15 @@
   border-radius: var(--radius-round); background: var(--primary-brand); border: 2px solid var(--white);
 }
 .dividerHandle:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
-.drop { border: 2px dashed var(--gray-400); border-radius: var(--radius-large); padding: var(--space-8); text-align: center; background: var(--gray-50); }
+.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(640px, 100%); border: 1.5px dashed var(--gray-300); border-radius: 16px; padding: 48px 32px 36px; text-align: center; background: var(--panel-bg); box-shadow: var(--shadow-1); transition: border-color 0.15s, background 0.15s; }
+.dropWrap { flex: 1 1 auto; display: grid; place-items: center; padding: 24px; background-color: var(--app-bg); background-image: radial-gradient(circle, #cfd3da 1px, transparent 1.2px); background-size: 20px 20px; overflow: auto; }
+.dropHint { font-size: 12px; color: var(--text-muted); margin: 28px 0 10px; }
 .dropActive { border-color: var(--primary-brand); background: var(--primary-brand-lightest); }
+.drop:hover { border-color: var(--primary-brand-light); }
 .dropButton { all: unset; display: block; width: 100%; cursor: pointer; border-radius: var(--radius-large); }
 .dropButton:focus-visible { outline: 2px solid var(--primary-brand); outline-offset: 2px; }
 .hiddenInput { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { .clipper { position: absolute; inset: 0; pointer-events: none; }
 .stage { will-change: auto; } }
+
+.dropInner { width: min(640px, 100%); }

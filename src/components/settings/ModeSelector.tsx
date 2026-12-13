@@ -1,4 +1,4 @@
-import { Container, FormControls } from "cleanplate";
+import { FormControls } from "cleanplate";
 import { useSettings } from "./useSettings";
 import { MODE_GROUPS, MODE_LABELS, isMultiple } from "../../state/presets";
 import type { ScanMode } from "../../types";
@@ -9,7 +9,7 @@ export function ModeSelector() {
   const group = isMultiple(settings.mode) ? "multiple" : "single";
   const modes = MODE_GROUPS[group];
   return (
-    <Container padding="0" gap="3" margin={["0", "b-3"]}>
+    <div className="stack">
       <FormControls.SegmentedControl
         name="scan-group"
         label="Scan type"
@@ -31,6 +31,6 @@ export function ModeSelector() {
         value={settings.mode}
         onChange={(v) => commit("mode", v as ScanMode)}
       />
-    </Container>
+    </div>
   );
 }

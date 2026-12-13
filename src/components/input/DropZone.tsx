@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Alert, Container, FeedbackState, Typography } from "cleanplate";
+import { Alert, Container, FeedbackState } from "cleanplate";
 import { useApp } from "../AppContext";
 import { SampleImages } from "./SampleImages";
 import styles from "../preview/preview.module.css";
@@ -10,7 +10,8 @@ export function DropZone() {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   return (
-    <Container padding="0" gap="4" data-testid="drop-zone">
+    <div className={styles.dropWrap} data-testid="drop-zone">
+      <div className={styles.dropInner}>
       {inputError ? <Alert variant="error" message={inputError} canDismiss onDismiss={dismissError} margin="b-3" /> : null}
       <div
         className={`${styles.drop} ${over ? styles.dropActive : ""}`}
@@ -40,9 +41,10 @@ export function DropZone() {
             e.target.value = "";
           }}
         />
-        <Typography variant="small" margin={["4", "b-2"]}>No image handy? Try a sample:</Typography>
+        <p className={styles.dropHint}>No image handy? Try a sample</p>
         <Container display="flex" justify="center" padding="0"><SampleImages /></Container>
       </div>
-    </Container>
+      </div>
+    </div>
   );
 }

@@ -44,10 +44,10 @@ export function ExportMenu() {
 
   return (
     <Container display="flex" align="center" gap="2" padding="0">
-      <Button prefixIcon="download" isDisabled={!ready} onClick={downloadSvg} data-testid="download-svg">Download SVG</Button>
+      <Button size="small" prefixIcon="download" isDisabled={!ready} onClick={downloadSvg} data-testid="download-svg">Download SVG</Button>
       <Dropdown
         placement="top-start"
-        trigger={<Button variant="outline" suffixIcon="arrow_drop_down" isDisabled={!ready} data-testid="export-menu">Export</Button>}
+        trigger={<Button size="small" variant="outline" suffixIcon="arrow_drop_down" isDisabled={!ready} data-testid="export-menu">Export</Button>}
         content={
           <MenuList
             direction="vertical"
