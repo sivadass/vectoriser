@@ -1,0 +1,13 @@
+.range {
+  width: 100%;
+  margin: 0;
+  height: 1.5rem;
+  background: transparent;
+  accent-color: var(--primary-brand);
+  cursor: pointer;
+}
+.range:disabled { cursor: not-allowed; opacity: 0.5; }
+.range:focus-visible { outline: 2px solid var(--primary-brand); outline-offset: 2px; border-radius: var(--cp-form-control-radius-small); }
+.row { display: flex; align-items: center; gap: var(--space-3); }
+.slider { flex: 1 1 auto; min-width: 0; }
+.stepper { flex: 0 0 8.5rem; }

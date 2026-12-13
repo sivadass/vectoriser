@@ -1,0 +1,8 @@
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-medium);
+  border: 1px solid var(--gray-300);
+}
