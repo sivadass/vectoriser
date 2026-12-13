@@ -1,0 +1,48 @@
+.workspace { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; min-height: 0; flex: 1 1 auto; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); flex: 1 1 auto; min-height: 22rem; }
+.panesCompare { grid-template-columns: 1fr; }
+@media (max-width: 767px) { .panes { grid-template-columns: 1fr; } .pane { min-height: 16rem; } }
+.pane { position: relative; display: flex; flex-direction: column; min-height: 20rem; min-width: 0; }
+.paneTitle { margin-bottom: var(--space-1); }
+.frame { position: relative; flex: 1 1 auto; min-height: 18rem; }
+.viewport {
+  position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab;
+  border: 1px solid var(--gray-300); border-radius: var(--radius-large); }
+.viewport:active { cursor: grabbing; }
+.viewport:focus-visible { outline: 2px solid var(--primary-brand); outline-offset: 2px; }
+.bgChecker {
+  background-color: var(--white);
+  background-image: linear-gradient(45deg, var(--gray-200) 25%, transparent 25%, transparent 75%, var(--gray-200) 75%),
+    linear-gradient(45deg, var(--gray-200) 25%, transparent 25%, transparent 75%, var(--gray-200) 75%);
+  background-size: 20px 20px; background-position: 0 0, 10px 10px;
+}
+.bgWhite { background: var(--white); }
+.bgBlack { background: var(--black); }
+.clipper { position: absolute; inset: 0; pointer-events: none; }
+.stage { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--white) 55%, transparent); z-index: 3;
+}
+.center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--space-4); z-index: 2; }
+.divider {
+  position: absolute; top: 0; bottom: 0; width: 0; z-index: 4; cursor: ew-resize;
+}
+.dividerHandle {
+  position: absolute; top: 0; height: 100%; left: -2px; width: 4px; background: var(--primary-brand);
+  border: 0; padding: 0; cursor: ew-resize; touch-action: none;
+}
+.dividerHandle::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 1.5rem; height: 1.5rem; transform: translate(-50%, -50%);
+  border-radius: var(--radius-round); background: var(--primary-brand); border: 2px solid var(--white);
+}
+.dividerHandle:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
+.drop { border: 2px dashed var(--gray-400); border-radius: var(--radius-large); padding: var(--space-8); text-align: center; background: var(--gray-50); }
+.dropActive { border-color: var(--primary-brand); background: var(--primary-brand-lightest); }
+.dropButton { all: unset; display: block; width: 100%; cursor: pointer; border-radius: var(--radius-large); }
+.dropButton:focus-visible { outline: 2px solid var(--primary-brand); outline-offset: 2px; }
+.hiddenInput { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { .clipper { position: absolute; inset: 0; pointer-events: none; }
+.stage { will-change: auto; } }
