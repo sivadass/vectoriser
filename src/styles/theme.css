@@ -1,0 +1,51 @@
+/* Design-tool theme: retokens CleanPlate (indigo brand, compact density, soft neutrals). Loaded after cleanplate/dist/index.css. */
+:root {
+  --primary-brand: #5b5bf5;
+  --primary-brand-darker: #4b4be0;
+  --primary-brand-darkest: #3e3ec2;
+  --primary-brand-light: #c9caff;
+  --primary-brand-lightest: #eef0ff;
+  --gray-50: #f8f9fb;
+  --gray-100: #f1f2f5;
+  --gray-200: #e6e8ec;
+  --gray-300: #d5d8de;
+  --gray-500: #6b7280;
+  --gray-700: #3f4551;
+  --gray-900: #14161c;
+  --text-default: #14161c;
+  --text-subtle: #3f4551;
+  --text-muted: #6b7280;
+  --radius-medium: 6px;
+  --radius-large: 10px;
+  --cp-form-control-radius-small: 6px;
+  --cp-form-control-radius-medium: 8px;
+  --cp-form-control-height-small: 28px;
+  --cp-form-control-height-medium: 36px;
+  --app-bg: #eceef2;
+  --panel-bg: #ffffff;
+  --hairline: #e6e8ec;
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 1px rgb(16 24 40 / 4%);
+  --shadow-2: 0 4px 12px rgb(16 24 40 / 8%), 0 1px 3px rgb(16 24 40 / 6%);
+  --header-h: 52px;
+  --footer-h: 28px;
+}
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--app-bg); color: var(--text-default); font-size: 13px; -webkit-font-smoothing: antialiased; overflow: hidden; }
+:focus-visible { outline: 2px solid var(--primary-brand); outline-offset: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); background-clip: content-box; border: 3px solid transparent; }
+
+/* Sidebar form density: scope to the settings panel so dialogs keep default sizing. */
+[data-panel="settings"] label,
+[data-panel="settings"] legend { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-subtle); }
+[data-panel="settings"] input[type="checkbox"] + *,
+[data-panel="settings"] [role="radiogroup"] label { font-size: 13px; }
+[data-panel="settings"] p, [data-panel="settings"] small { font-size: 11.5px; line-height: 16px; color: var(--text-muted); }
+[data-panel="settings"] button { font-size: 12.5px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+[data-panel="settings"] [data-testid="samples"] { flex-wrap: wrap; gap: 6px; }
+[data-panel="settings"] [data-testid="samples"] button { height: 26px; padding: 0 8px; font-size: 12px; }
+[data-panel="settings"] [data-testid="reset-defaults"] { padding-left: 0; }
+.stack.tight { gap: 8px; align-items: flex-start; }
+.field-label { font-size: 12px; font-weight: 500; color: var(--text-subtle); margin-bottom: 6px; }

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Container, FormControls, Typography } from "cleanplate";
+import { FormControls } from "cleanplate";
 import styles from "./RangeField.module.css";
 
 export type RangeFieldProps = {
@@ -34,6 +34,10 @@ export function RangeField({ label, min, max, step, value, onChange, onCommit, d
   const [text, setText] = useState(String(value));
   const dp = decimals(step);
 
+  useEffect(() => {
+    ref.current?.style.setProperty("--fill", `${max > min ? ((value - min) / (max - min)) * 100 : 0}%`);
+  }, [value, min, max]);
+
   useEffect(() => { setText(Number.isFinite(value) ? value.toFixed(dp) : String(value)); }, [value, dp]);
 
   // The native `change` event fires once on release (mouse/touch) and per key press — exactly the commit semantics we need.
@@ -58,27 +62,9 @@ export function RangeField({ label, min, max, step, value, onChange, onCommit, d
   };
 
   return (
-    <Container padding="0" margin={["0", "b-3"]}>
-      <Typography variant="small" isBold margin={["0", "b-1"]}>
-        <label htmlFor={id}>{label}</label>
-      </Typography>
-      <Container display="flex" align="center" padding="0" gap="3">
-        <div className={styles.slider}>
-          <input
-            ref={ref}
-            id={id}
-            type="range"
-            className={styles.range}
-            min={min}
-            max={max}
-            step={step}
-            value={value}
-            disabled={disabled}
-            aria-valuetext={spoken}
-            data-testid={dataTestId ? `${dataTestId}-range` : undefined}
-            onChange={(e) => onChange(Number(e.target.value))}
-          />
-        </div>
+    <div className={styles.field}>
+      <div className={styles.head}>
+        <label htmlFor={id} className={styles.label}>{label}</label>
         <div className={styles.stepper}>
           <FormControls.Stepper
             size="small"
@@ -91,8 +77,22 @@ export function RangeField({ label, min, max, step, value, onChange, onCommit, d
             onChange={(e) => applyText(e.target.value)}
           />
         </div>
-      </Container>
-      {helpText ? <Typography variant="small" margin={["1", "b-0"]}>{helpText}</Typography> : null}
-    </Container>
+      </div>
+      <input
+        ref={ref}
+        id={id}
+        type="range"
+        className={styles.range}
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        disabled={disabled}
+        aria-valuetext={spoken}
+        data-testid={dataTestId ? `${dataTestId}-range` : undefined}
+        onChange={(e) => onChange(Number(e.target.value))}
+      />
+      {helpText ? <p className={styles.help}>{helpText}</p> : null}
+    </div>
   );
 }

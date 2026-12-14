@@ -1,5 +1,5 @@
 import { useStore } from "react-redux";
-import { Button } from "cleanplate";
+import styles from "../layout/layout.module.css";
 import { useAppSelector } from "../../state/hooks";
 import { selectCanRedo, selectCanUndo } from "../../state/selectors";
 import { doRedo, doUndo } from "../../state/history";
@@ -16,12 +16,8 @@ export function UndoRedoButtons() {
   const canRedo = useAppSelector(selectCanRedo);
   return (
     <>
-      <Button variant="ghost" size="small" prefixIcon="undo" isDisabled={!canUndo} onClick={() => doUndo(deps)} aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)" data-testid="undo-button">
-        Undo
-      </Button>
-      <Button variant="ghost" size="small" prefixIcon="redo" isDisabled={!canRedo} onClick={() => doRedo(deps)} aria-label="Redo (Ctrl+Shift+Z)" title="Redo (Ctrl+Shift+Z)" data-testid="redo-button">
-        Redo
-      </Button>
+      <button type="button" className={styles.iconBtn} disabled={!canUndo} onClick={() => doUndo(deps)} aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)" data-testid="undo-button"><span className="material-symbols-outlined" aria-hidden="true">undo</span></button>
+      <button type="button" className={styles.iconBtn} disabled={!canRedo} onClick={() => doRedo(deps)} aria-label="Redo (Ctrl+Shift+Z)" title="Redo (Ctrl+Shift+Z)" data-testid="redo-button"><span className="material-symbols-outlined" aria-hidden="true">redo</span></button>
     </>
   );
 }

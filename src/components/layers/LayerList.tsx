@@ -1,7 +1,8 @@
-import { Badge, Container, FormControls, Typography } from "cleanplate";
+import { Badge, Container, FormControls } from "cleanplate";
 import { useAppDispatch, useAppSelector } from "../../state/hooks";
 import { documentActions } from "../../state/slices/documentSlice";
 import { isMultiple } from "../../state/presets";
+import { Section } from "../ui/Section";
 import styles from "./LayerList.module.css";
 
 export function LayerList() {
@@ -13,8 +14,7 @@ export function LayerList() {
   // Show top (darkest) layer first.
   const rows = [...layers].reverse();
   return (
-    <Container padding="0" margin={["0", "b-3"]} gap="2" data-testid="layer-list">
-      <Typography variant="small" isBold margin={["0", "b-1"]}>Colour layers</Typography>
+    <Section title="Colour layers" testId="layer-list">
       {rows.map((l, i) => (
         <Container key={l.id} display="flex" align="center" justify="space-between" gap="2" padding={["1", "y-1"]}>
           <Container display="flex" align="center" gap="2" padding="0">
@@ -29,6 +29,6 @@ export function LayerList() {
           />
         </Container>
       ))}
-    </Container>
+    </Section>
   );
 }
